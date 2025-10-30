@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SettleMate NextGen - Learn. Build. Get Hired</title>
+    <style>
+        /* ================================
+           COLOR PALETTE
+           ================================ */
+        :root {
+            --cosmic-indigo: #101935;
+            --royal-blue: #1A73E8;
+            --mist-white: #F4F6FB;
+            --solar-gold: #FFD700;
+            --aqua: #00C9FF;
+            --cloud-silver: #E8ECF2;
+            --charcoal-gray: #2C2C2C;
+            --graphite-gray: #5F6B7A;
+            --turquoise-blue: #00ADEF;
+            --pale-slate: #D1D9E6;
+            --deep-plum: #2C0E37;
+            --midnight-navy: #0B1C36;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--mist-white);
+            color: var(--graphite-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ================================
+           NAVIGATION BAR
+           ================================ */
+        .navbar {
+            background: var(--cosmic-indigo);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(26, 115, 232, 0.2);
+            color: var(--turquoise-blue);
+        }
+
+        .nav-highlight {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 201, 255, 0.15));
+            border: 1px solid var(--turquoise-blue);
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--solar-gold), var(--aqua));
+            color: var(--charcoal-gray);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 201, 255, 0.5);
+        }
+
+        /* Mobile Toggle */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .bar {
+            width: 28px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* ================================
+           HERO SECTION
+           ================================ */
+        .hero {
+            background: linear-gradient(135deg, var(--cosmic-indigo) 0%, var(--royal-blue) 100%);
+            color: #fff;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--solar-gold), var(--aqua));
+            color: var(--charcoal-gray);
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 201, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: 2px solid #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: var(--royal-blue);
+        }
+
+        /* ================================
+           SECTION LAYOUT
+           ================================ */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-alt {
+            background: var(--cloud-silver);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--charcoal-gray);
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--graphite-gray);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ================================
+           WHY SETTLEMATE SECTION
+           ================================ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 2px solid var(--pale-slate);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(26, 115, 232, 0.2);
+            border-color: var(--turquoise-blue);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--charcoal-gray);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--graphite-gray);
+            line-height: 1.8;
+        }
+
+        /* ================================
+           JOURNEY SECTION
+           ================================ */
+        .journey-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--turquoise-blue);
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--turquoise-blue);
+            min-width: 80px;
+        }
+
+        .step-content h3 {
+            color: var(--charcoal-gray);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-content p {
+            color: var(--graphite-gray);
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+        }
+
+        .step-highlight {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(0, 201, 255, 0.1));
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 3px solid var(--solar-gold);
+        }
+
+        /* ================================
+           REVENUE MODEL
+           ================================ */
+        .revenue-table {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+        }
+
+        .revenue-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .revenue-table th {
+            background: var(--cosmic-indigo);
+            color: #fff;
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.1rem;
+        }
+
+        .revenue-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--pale-slate);
+        }
+
+        .revenue-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .revenue-table tr:hover {
+            background: var(--cloud-silver);
+        }
+
+        .icon-cell {
+            font-size: 2rem;
+        }
+
+        /* ================================
+           STUDENT LOVE SECTION
+           ================================ */
+        .love-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .love-item {
+            background: linear-gradient(135deg, #fff 0%, var(--cloud-silver) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .love-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(0, 173, 239, 0.3);
+        }
+
+        .love-item-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .love-item p {
+            color: var(--charcoal-gray);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* ================================
+           CTA SECTION
+           ================================ */
+        .cta-section {
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--turquoise-blue) 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ================================
+           SOCIAL IMPACT
+           ================================ */
+        .impact-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 201, 255, 0.15));
+            padding: 3rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid var(--turquoise-blue);
+            margin-top: 2rem;
+        }
+
+        .impact-box h3 {
+            color: var(--charcoal-gray);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .impact-box p {
+            font-size: 1.2rem;
+            color: var(--graphite-gray);
+            line-height: 1.8;
+        }
+
+        /* ================================
+           FOOTER
+           ================================ */
+        .footer {
+            background: linear-gradient(135deg, var(--deep-plum) 0%, var(--midnight-navy) 100%);
+            color: #fff;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--turquoise-blue);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--solar-gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ================================
+           RESPONSIVE DESIGN
+           ================================ */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--cosmic-indigo);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .step {
+                flex-direction: column;
+            }
+
+            .revenue-table {
+                overflow-x: auto;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🏠 SettleMate NextGen</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#journey" class="nav-link">Journey</a></li>
+                <li><a href="#placement" class="nav-link">Placement</a></li>
+                <li><a href="#internships" class="nav-link">Internships</a></li>
+                <li><a href="#refer" class="nav-link nav-highlight">Refer & Learn 💎</a></li>
+            </ul>
+           
+            <a href="#get-started" class="cta-btn">Get Started</a>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>🚀 Learn. Build. Get Hired — The NextGen Way.</h1>
+            <p>AI-powered, multi-language skill courses that prepare you for the most valuable NextGen careers — with real internships, mock interviews, and guaranteed job placements.</p>
+            <div class="hero-buttons">
+                <a href="#get-started" class="btn-primary">🔹 Get Started</a>
+                <a href="#courses" class="btn-secondary">🔹 Explore Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why SettleMate Section -->
+    <section class="section" id="why">
+        <h2 class="section-title">1⃣ Why SettleMate NextGen?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Learning</h3>
+                <p>Smart, cinematic courses built using advanced AI — personalized, adaptive, and engaging.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Multi-Language Access</h3>
+                <p>Learn in any language you're comfortable with. No English barrier — only pure skill focus.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Affordable Learning</h3>
+                <p>Pay a minimal per-course fee and unlock premium-quality lessons.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Career-Linked Education</h3>
+                <p>Every course you complete adds directly to your verified AI Resume.</p>
+            </div>
+        </div>
+        <p class="section-subtitle" style="margin-top: 3rem;">💡 We make NextGen learning accessible, profitable, and globally relevant.</p>
+    </section>
+
+    <!-- Journey Section -->
+    <section class="section section-alt" id="journey">
+        <h2 class="section-title">2⃣ The Complete Journey</h2>
+        <p class="section-subtitle">Learn → Intern → Mock Interview → Get Hired → Grow</p>
+        
+        <div class="journey-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Enroll in NextGen Skill Courses</h3>
+                    <p>Learn top-demand, high-income skills like AI Tools, Business Automation, Digital Marketing, and Entrepreneurship.</p>
+                    <p>Each course is AI-narrated with a cinematic, Netflix-style experience.</p>
+                    <div class="step-highlight">
+                        <p><strong>✅ Complete the course → earn a verified certificate.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Internships (Non-Paid → Paid → Placement)</h3>
+                    <p>✅ Complete 1 course → eligible for Non-Paid Internship (6 months)</p>
+                    <p>✅ Complete 4 courses → eligible for Paid Internship (6 months ₹13K–₹26K)</p>
+                    <p>✅ Complete any internship → get Internship Certificate + Placement Eligibility</p>
+                    <p>✅ Each intern (paid or non-paid) enters the Placement Queue with a visible serial number</p>
+                    <div class="step-highlight">
+                        <p><strong>🚀 Your progress only upgrades — never resets.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>AI Mock Interview</h3>
+                    <p>Practice real-time interviews with AI based on your resume and chosen role.</p>
+                    <div class="step-highlight">
+                        <p><strong>💬 Get feedback, improve confidence, and prepare for the real thing.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Guaranteed Placement (No Upfront Fee)</h3>
+                    <p>Once placed, SettleMate NextGen earns 20% of your annual salary, auto-deducted monthly over 12 months — only after your success.</p>
+                    <div class="step-highlight">
+                        <p><strong>🎯 Zero upfront cost. Pay only when you succeed.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>AI-Driven Growth</h3>
+                    <p>Your entire journey — courses, certificates, internships — auto-syncs into your NextGen Profile.</p>
+                    <div class="step-highlight">
+                        <p><strong>🚀 AI keeps your resume updated and ready for new opportunities anytime.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Revenue Model -->
+    <section class="section" id="revenue">
+        <h2 class="section-title">3⃣ Transparent Revenue Model</h2>
+        <p class="section-subtitle">No upfront job fee. No fake promises. Only fair success sharing.</p>
+        
+        <div class="revenue-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Description</th>
+                        <th>Payment Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="icon-cell">🎓</td>
+                        <td><strong>Course Fee</strong><br>Affordable per-course payment</td>
+                        <td>At enrollment</td>
+                    </tr>
+                    <tr>
+                        <td class="icon-cell">💼</td>
+                        <td><strong>Success Fee</strong><br>20% of annual salary (auto-deducted monthly)</td>
+                        <td>After placement</td>
+                    </tr>
+                    <tr>
+                        <td class="icon-cell">❤️</td>
+                        <td><strong>Support & Donation</strong><br>Funds scholarships & community growth</td>
+                        <td>Anytime (voluntary)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="section-subtitle" style="margin-top: 2rem;">🧠 Your payments sustain innovation. Donations empower future learners.</p>
+    </section>
+
+    <!-- Why Students Love -->
+    <section class="section section-alt" id="love">
+        <h2 class="section-title">4⃣ Why Students Love SettleMate</h2>
+        <div class="love-grid">
+            <div class="love-item">
+                <div class="love-item-icon">🌐</div>
+                <p>Multi-Language Learning — no English barrier</p>
+            </div>
+            <div class="love-item">
+                <div class="love-item-icon">🎬</div>
+                <p>Cinematic AI Courses — like watching Netflix, but smarter</p>
+            </div>
+            <div class="love-item">
+                <div class="love-item-icon">🤖</div>
+                <p>AI Resume Builder — auto-updates your professional profile</p>
+            </div>
+            <div class="love-item">
+                <div class="love-item-icon">💬</div>
+                <p>AI Mock Interviews — prepare like a pro</p>
+            </div>
+            <div class="love-item">
+                <div class="love-item-icon">🧭</div>
+                <p>Zero Upfront Placement Fee — pay only after success</p>
+            </div>
+            <div class="love-item">
+                <div class="love-item-icon">💎</div>
+                <p>Refer & Learn Program — invite, learn, and grow</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="get-started">
+        <h2>5⃣ Start Your Journey Today</h2>
+        <p>Join India's first AI-driven skill & placement ecosystem — where learning meets opportunity.</p>
+        <div class="cta-buttons">
+            <a href="#courses" class="btn-primary">🔹 Get Started</a>
+            <a href="#courses" class="btn-secondary">🔹 Explore Skill Courses</a>
+            <a href="#internships" class="btn-secondary">🔹 Apply for Internship</a>
+        </div>
+    </section>
+
+    <!-- Social Impact -->
+    <section class="section" id="impact">
+        <h2 class="section-title">6⃣ Social Impact</h2>
+        <div class="impact-box">
+            <h3>"Education without limits — for every learner, in every language."</h3>
+            <p>🎯 Through the Support & Donation section, scholarships are awarded to underprivileged learners — funded purely by community contributors, not company revenue.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🌟 SETTLEMATE VISION</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#mission">Our Mission</a></li>
+                    <li><a href="#team">Team</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>🚀 DISCOVER OPPORTUNITIES</h4>
+                <ul>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#internships">Internships</a></li>
+                    <li><a href="#placement">Placements</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>📲 GET THE APP</h4>
+                <ul>
+                    <li><a href="#android">Android</a></li>
+                    <li><a href="#ios">iOS</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>🤝 CONNECT & GROW</h4>
+                <ul>
+                    <li><a href="#refer">Refer & Learn 💎</a></li>
+                    <li><a href="#support">Support & Donation ❤️</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>🤖 AI-POWERED</h4>
+                <ul>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 SettleMate NextGen Private Limited</p>
+            <p>Empowering the Next Generation of Skilled Professionals.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    navMenu.classList.remove('active');
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        const navbar = document.querySelector('.navbar');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                navbar.style.boxShadow = '0 6px 20px rgba(0, 0, 0, 0.25)';
+            } else {
+                navbar.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate elements on scroll
+        document.querySelectorAll('.feature-card, .step, .love-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
